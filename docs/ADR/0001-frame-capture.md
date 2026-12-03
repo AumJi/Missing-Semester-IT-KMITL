@@ -1,0 +1,19 @@
+# ADR 0001 — PresentMon capture and Windows trace permissions
+
+Status: Proposed in M0. The approved milestone order assigns the standalone capture checks to M1.1. Confirm the capture approach after those checks and before M5 integration.
+
+## Proposal
+
+Evaluate the official PresentMon standalone console first. Pin an official release, use its documented flags and schema, and scope the output to the selected PID while tying session identity to the process creation time. Pass structured arguments from Rust if integrated. Verify that the pinned release operates without requesting elevation and leaves no capture running after stop or exit. Record the version and source with saved data. Use the repository MIT license and third-party notices as the starting point for reviewing the exact distributed artifact. [Console documentation](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md) · [PresentMon license](https://github.com/GameTechDev/PresentMon/blob/main/LICENSE.txt) · [Third-party notices](https://github.com/GameTechDev/PresentMon/blob/main/THIRD_PARTY.txt)
+
+An ordinary user session may lack permission to control ETW traces or enable a required provider. Test an ordinary interactive user and record whether existing Performance Log Users membership is present in a separate test case. A failure leaves frame data unavailable with the specific reason. Other collectors continue. Preserve the no-automatic-elevation policy and avoid modifying group membership or other trace sessions. [Microsoft StartTrace documentation](https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-starttracew)
+
+If the console is unsuitable, evaluate the official SDK against a separately approved service installation or an existing supported installation. The SDK is a C client to the service, whose installer provides the matched API DLL. Evaluate installer privileges, the service lifetime, supported client/OS combinations, restart handling, FFI ownership, and the exact installer and DLL redistribution terms. Raw ETW is a separate option with the same permission constraints and a higher maintenance cost for presentation reconstruction across Windows builds and APIs. [PresentMon service and SDK](https://github.com/GameTechDev/PresentMon/blob/main/README-Service.md)
+
+## Evidence needed for acceptance
+
+Capture a sustained, identified stream for a controlled Direct3D workload and attempt the same for Minecraft Java Edition. Record warm-up, stream/swap chain selection, window mode, dropped and generated frame handling, ETW loss, and the interpretation of presented versus displayed cadence. Preserve source timing at sufficient resolution for high-refresh analysis. OpenGL/Vulkan coverage and metric precision need separate evidence. Check a permission-denied or no-event run and ensure independent metrics remain available. If no game yields valid frames within the approved deployment model, bring the M5 criterion back for a decision. [PresentMon known issues](https://github.com/GameTechDev/PresentMon#known-issues)
+
+## M1.1 observations
+
+Pinned PresentMon `2.3.1` returned exit `6` and access denied on both the Direct3D 11 reference and Minecraft Java `26.3`. The desktop token was non-elevated and outside Performance Log Users. A native `StartTraceW` probe returned Windows error `5`. Independent system/process collectors completed. The controlled D3D workload produced 720 reference presents, while PresentMon produced no rows. A backend-specific Minecraft frame stream remains unverified. Treat frame capture as unavailable in this deployment context and preserve independent telemetry. Selecting a production capture path still requires positive frame coverage under an approved Windows permission model. [M1.1 report](../TELEMETRY_FEASIBILITY_REPORT.md)
