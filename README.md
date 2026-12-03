@@ -63,3 +63,7 @@ Game Library profiles are optional. Add, edit, view, and remove them in the Game
 Profiles live in `profiles.json` under Tauri's per-user local app data directory. The file has schema version 1. Mutations write a synced temporary file and replace the previous file. Malformed or unsupported data is preserved and reported as an error. Removing a profile only removes its JSON entry; it does not touch game files.
 
 The Dashboard compatibility panel shows historical M1.1 findings for each capability, not live telemetry or a verdict for the selected process. See [M2 report](docs/M2_IMPLEMENTATION_REPORT.md) for the confidence rules, IPC boundary, test evidence, and remaining limitations.
+
+## M2.1B visual shell
+
+The current frontend uses a Figma-inspired horizontal header, warm cream semantic tokens, discovery-first Dashboard, optional Game Library profiles, and explicit empty/not-implemented states for Sessions. The redesign is implemented with the existing Vanilla TypeScript + Vite stack; no new font assets or UI framework are bundled. See [the redesign implementation report](docs/M2_1B_REDESIGN_IMPLEMENTATION_REPORT.md) and [the Figma analysis](docs/FIGMA_REDESIGN_PLAN.md). Monitoring, launching, and live telemetry remain gated to later milestones.

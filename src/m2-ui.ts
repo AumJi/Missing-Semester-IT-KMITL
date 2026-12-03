@@ -29,7 +29,7 @@ function processRow(process: ProcessInfo, candidate?: Candidate): HTMLElement {
   if (process.access_error !== null) details.append(paragraph(`Limited access (Windows ${process.access_error})`));
   if (candidate) details.append(paragraph(`${candidate.confidence.toUpperCase()} · ${candidate.matched_profile_id ? profiles.find((p) => p.id === candidate.matched_profile_id)?.display_name ?? "Profile match" : "Ambiguous profile match"} · ${candidate.evidence.join(" · ")}`));
   if (process.creation_ts_ms === null) details.append(paragraph("Identity unavailable. Selection requires a creation time."));
-  const select = button("Select", () => void selectProcess(process));
+  const select = button("เลือก", () => void selectProcess(process));
   select.disabled = process.creation_ts_ms === null;
   row.append(details, select);
   return row;
@@ -47,10 +47,10 @@ function renderProcesses(): void {
 }
 
 export async function refreshProcesses(): Promise<void> {
-  element("discovery-status").textContent = "Scanning processes…";
+  element("discovery-status").textContent = "กำลังค้นหา process…";
   try {
     [processes, candidates] = await Promise.all([m2.processes(), m2.candidates()]);
-    element("discovery-status").textContent = `${processes.length} processes found · ${candidates.length} candidates`;
+    element("discovery-status").textContent = `พบ ${processes.length} processes · candidates ${candidates.length} รายการ`;
     renderProcesses();
   } catch (error) { element("discovery-status").textContent = `Discovery failed: ${message(error)}`; }
 }

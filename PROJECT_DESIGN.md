@@ -320,6 +320,13 @@ Any implementation-driven design change must be documented here before or alongs
 - The shell uses cream `#f8f5ef` and warm sidebar `#efe8dc`, terracotta `#8b3f2d`, muted gold `#79602c`, and dark text `#28251f`. Georgia provides the editorial display headings. Segoe UI, Leelawadee UI, and Tahoma support English and Thai labels. Cards use a 12 px radius, a quiet border and shadow, and 18–30 px padding as the window changes size. The Dashboard's collector list stacks below status in narrow layouts.
 - The Dashboard starts in Connecting and shows No active session after the Rust status call succeeds. Backend failures show Status unavailable and a retry action. Collector previews read Not Tested. Start Monitoring stays disabled until a later milestone provides process selection. Game Library and Sessions identify that their data workflows are unavailable in the current build. Settings reads the backend connection, application version, and Auto Capture default from Rust.
 
+### M2.1B Figma-inspired shell
+
+- The approved Figma visual language is implemented as a horizontal 67 px top header while the functional routes remain Dashboard, Game Library, Sessions, and Settings. The product identity remains `อย่าพึ่งโดนเน็ต`; Figma's `LagLens` sample content is not copied.
+- Observed semantic tokens are `#f4f1ea` canvas, `#fcf9f2` surface, `#f6f3ec` soft surface, `#8e2a1e` accent, `#181715` ink, `#57423e` muted text, `#8a716d` subtle text, and `#d5cec6` border. Cards use 12 px radius, controls use 4 px radius, and status badges use a pill radius. No new font assets are bundled; local fallbacks approximate Noto Serif Thai, IBM Plex Sans Thai, and IBM Plex Mono.
+- The Dashboard is discovery-first and uses 7/5 content proportions at wide widths. It shows honest unavailable/historical states and no sample telemetry values. Sessions is an explicit empty/not-implemented state; Settings preserves backend/version/Auto Capture status. The shell supports 1280×1024, 1280×720, 1024×768, and narrow widths without a forced aspect ratio or horizontal page overflow.
+- Keyboard focus, skip navigation, semantic headings, `aria-current`, live status regions, visible focus outlines, and reduced-motion preferences remain required. M2 actions (monitoring and launching) stay disabled until M3.
+
 ### M2 discovery and library
 
 - Dashboard lists profile-matched candidates with confidence and evidence, then a searchable list of running processes for manual selection. Selecting a process rechecks PID and creation time. The selection message explains that monitoring begins in M3.

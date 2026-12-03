@@ -110,6 +110,19 @@ Exit criteria:
 - Ambiguous detection is not silently treated as certain.
 - No process memory access.
 
+### M2.1B — Figma UI Redesign Implementation
+Status: Implemented; see [M2.1B implementation report](docs/M2_1B_REDESIGN_IMPLEMENTATION_REPORT.md). This milestone changes the frontend visual shell only. Rust commands, Tauri capabilities, process identity, Game Library persistence, compatibility evidence, and M3-disabled behavior remain unchanged.
+Tasks:
+- Implement the Figma-derived horizontal application header and semantic CSS tokens.
+- Keep the four approved functional routes and redesign Dashboard, Game Library, Sessions, and Settings states.
+- Add responsive layouts for the validated Windows viewport sizes, keyboard focus treatment, live status semantics, and reduced-motion support.
+- Preserve honest unavailable, historical, loading, empty, and error states without copying Figma sample telemetry.
+
+Exit criteria:
+- TypeScript lint/typecheck/build and Tauri release build pass.
+- Rust formatting, clippy, and tests remain green; no backend contract changes are required.
+- Runtime launch remains non-elevated and M3 monitoring/launch actions remain disabled.
+
 ### M3 — Session Manager and Launch Workflows
 Tasks:
 - Implement session state machine.
